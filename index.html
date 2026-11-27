@@ -278,9 +278,9 @@ section[id]{scroll-margin-top:64px}
 
   <div class="matrix" id="matrix" aria-label="点数とコンロの早見表"></div>
 
-  <div class="row-title"><span class="chip ih">IH対応</span><b>IH・ガス火どちらでも</b><span class="s">12セット</span></div>
+  <div class="row-title"><span class="chip ih">IH対応</span><b>IH・ガス火どちらでも</b></div>
   <div class="lot" id="lot-ih"></div>
-  <div class="row-title"><span class="chip gas">ガス火専用</span><b>ガスコンロのお家に</b><span class="s">8セット</span></div>
+  <div class="row-title"><span class="chip gas">ガス火専用</span><b>ガスコンロのお家に</b></div>
   <div class="lot" id="lot-gas"></div>
 </div></section>
 
@@ -384,7 +384,7 @@ function update(){
   document.querySelectorAll(`.cell[data-heat="${state.heat}"]`).forEach(c => {
     if (list.some(d => d.n >= +c.dataset.min && d.n <= +c.dataset.max)) c.classList.add('on');
   });
-  answer.innerHTML = `<p class="lead">${heatName(state.heat)}で${list.length}セットあります</p><div class="res">` +
+  answer.innerHTML = `<p class="lead">あなたの台所に合う${heatName(state.heat)}のセット</p><div class="res">` +
     list.map(d => `<a href="${d.url}" target="_blank" rel="noopener"><img src="${d.img}" alt=""><span><b>${esc(d.color)} セット${d.n}</b><span class="num">${d.price}円</span></span></a>`).join('') + `</div>`;
 }
 
