@@ -66,7 +66,6 @@ a{color:inherit}
 .index{background:var(--ink);color:var(--white);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
 .index ul{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(4,1fr);max-width:1080px}
 .index a{display:block;text-align:center;padding:12px 6px;text-decoration:none;font-weight:900;font-size:16px;line-height:1.3}
-.index a span{display:block;font-family:var(--f-num);font-size:14px;color:var(--price);letter-spacing:.08em}
 .index li+li a{border-left:1px solid #4a453e}
 .index a:hover,.index a:focus-visible{background:var(--red);outline:none}
 
@@ -79,7 +78,7 @@ a{color:inherit}
 .big .meta-big{font-weight:700;color:var(--sub);font-size:16px}
 
 /* 売場案内図 */
-.guide{background:var(--white);border:3px solid var(--rule);padding:26px 24px 28px;margin-bottom:46px}
+.guide{background:var(--white);border:3px solid var(--rule);padding:26px 24px 28px;margin-bottom:10px}
 .guide h3{margin:0 0 4px;text-align:center;font-size:26px;font-weight:900}
 .guide .hint{text-align:center;margin:0 0 20px;color:var(--sub);font-weight:700;font-size:16px}
 .q{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;align-items:center;max-width:760px;margin:0 auto}
@@ -99,6 +98,13 @@ a{color:inherit}
 .answer .res .num{font-size:20px;font-weight:700}
 .answer .lead{text-align:center;font-weight:900;font-size:20px;margin:0 0 12px}
 
+.status{margin:20px auto 0;max-width:760px;border-top:2px dashed var(--line);padding-top:16px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.status span{font-weight:900;font-size:18px}
+.status button{font:inherit;font-weight:900;font-size:16px;padding:10px 18px;min-height:48px;border:2px solid var(--rule);background:var(--white);color:var(--ink);cursor:pointer}
+.status button:hover{background:var(--ink);color:var(--white)}
+.status button:focus-visible{outline:3px solid var(--price);outline-offset:2px}
+.empty{text-align:center;font-weight:900;font-size:18px;border:2px dashed var(--rule);padding:28px 16px;margin:24px 0 0;background:var(--white)}
+.shelf .row-title{margin-top:30px}
 /* 点数マトリクス */
 .matrix{display:grid;grid-template-columns:120px repeat(6,1fr);border:2px solid var(--rule);background:var(--white)}
 .matrix .hd{background:var(--ink);color:var(--white);text-align:center;font-weight:900;padding:8px 4px;font-size:16px;line-height:1.25}
@@ -139,8 +145,6 @@ a{color:inherit}
 .item .pr .yen{font-weight:900;font-size:17px}
 .item .pr .from{font-weight:900;font-size:15px;margin-left:2px}
 .item .pr .tax{font-size:13px;font-weight:700;margin-right:auto;align-self:center}
-.item.hl{box-shadow:inset 0 0 0 5px var(--red)}
-.item.hl::before{content:"あなたに合う";position:absolute;right:5px;top:5px;z-index:1;background:var(--red);color:var(--white);font-weight:900;font-size:14px;padding:3px 10px}
 
 /* 2面：炊飯器の大区画 */
 .big{display:grid;grid-template-columns:1.2fr 1fr;border:3px solid var(--rule);background:var(--white);margin-bottom:28px;text-decoration:none}
@@ -219,7 +223,7 @@ section[id]{scroll-margin-top:64px}
 
 <header class="mast"><div class="wrap">
   <div class="shop">家具のソムリエ ティファール売場</div>
-  <div class="issue">2026年12月号</div>
+  <div class="issue">鍋・フライパン・キッチン家電</div>
 </div></header>
 
 <section class="cover"><div class="wrap">
@@ -237,16 +241,15 @@ section[id]{scroll-margin-top:64px}
 </div></section>
 
 <nav class="index" aria-label="売場の案内"><ul>
-  <li><a href="#f1"><span>1面</span>フライパン<br class="sp">セット</a></li>
-  <li><a href="#f2"><span>2面</span>炊飯器・<br class="sp">調理家電</a></li>
-  <li><a href="#f3"><span>3面</span>買い足し</a></li>
-  <li><a href="#f4"><span>4面</span>ケトル</a></li>
+  <li><a href="#f1">フライパン<br class="sp">セット</a></li>
+  <li><a href="#f2">炊飯器・<br class="sp">調理家電</a></li>
+  <li><a href="#f3">買い足し</a></li>
+  <li><a href="#f4">ケトル</a></li>
 </ul></nav>
 
 <main>
 <section class="face" id="f1"><div class="wrap">
   <div class="face-head">
-    <span class="face-no">1面</span>
     <h2>フライパンセット売場</h2>
     <p>まずはコンロの種類、次に家族の人数<br class="pc">この2つでちょうどいいセットが決まります</p>
   </div>
@@ -258,8 +261,8 @@ section[id]{scroll-margin-top:64px}
   </div>
 
   <div class="guide" id="guide">
-    <h3>あなたの台所に合うセット</h3>
-    <p class="hint">2つ押すと、合うセットが下の売場で光ります</p>
+    <h3>台所に合うセットを探す</h3>
+    <p class="hint">押すと合うセットだけになります<br>もう一度押すと外れます</p>
     <div class="q">
       <span class="ql">コンロは</span>
       <div class="opts" role="group" aria-label="コンロの種類">
@@ -273,20 +276,25 @@ section[id]{scroll-margin-top:64px}
         <button type="button" data-size="l" aria-pressed="false">5人以上</button>
       </div>
     </div>
-    <div class="answer" id="answer" aria-live="polite"><p class="none">コンロと家族の人数を選んでください</p></div>
+    <div class="status" id="status" hidden aria-live="polite">
+      <span id="status-text"></span>
+      <button type="button" id="reset">条件を外してすべて見る</button>
+    </div>
   </div>
 
-  <div class="matrix" id="matrix" aria-label="点数とコンロの早見表"></div>
-
-  <div class="row-title"><span class="chip ih">IH対応</span><b>IH・ガス火どちらでも</b></div>
-  <div class="lot" id="lot-ih"></div>
-  <div class="row-title"><span class="chip gas">ガス火専用</span><b>ガスコンロのお家に</b></div>
-  <div class="lot" id="lot-gas"></div>
+  <div class="shelf" data-heat="ih">
+    <div class="row-title"><span class="chip ih">IH対応</span><b>IH・ガス火どちらでも</b></div>
+    <div class="lot" id="lot-ih"></div>
+  </div>
+  <div class="shelf" data-heat="gas">
+    <div class="row-title"><span class="chip gas">ガス火専用</span><b>ガスコンロのお家に</b></div>
+    <div class="lot" id="lot-gas"></div>
+  </div>
+  <p class="empty" id="empty" hidden>この組み合わせのセットはありません<br>人数の条件を外して、近いセットから選んでください</p>
 </div></section>
 
 <section class="face" id="f2"><div class="wrap">
   <div class="face-head">
-    <span class="face-no">2面</span>
     <h2>炊飯器・調理家電売場</h2>
     <p>炊飯器のザ・ライスと<br class="pc">材料を入れて待つだけの電気圧力鍋</p>
   </div>
@@ -296,7 +304,6 @@ section[id]{scroll-margin-top:64px}
 
 <section class="face" id="f3"><div class="wrap">
   <div class="face-head">
-    <span class="face-no">3面</span>
     <h2>買い足し売場</h2>
     <p>インジニオ・ネオは取っ手が共通<br class="pc">セットに1枚足すだけで使い方が広がります</p>
   </div>
@@ -305,7 +312,6 @@ section[id]{scroll-margin-top:64px}
 
 <section class="face" id="f4"><div class="wrap">
   <div class="face-head">
-    <span class="face-no">4面</span>
     <h2>ケトル売場</h2>
     <p>お湯がすぐ沸く、ティファールの電気ケトル</p>
   </div>
@@ -352,40 +358,32 @@ document.getElementById('hero').innerHTML = `<img src="${heroD.img}" alt="イン
 document.getElementById('lot-ih').innerHTML = DATA.sets.filter(d => d.heat === 'ih').map(setCard).join('');
 document.getElementById('lot-gas').innerHTML = DATA.sets.filter(d => d.heat === 'gas').map(setCard).join('');
 
-// 早見表（PCのみ）
-const COLS = [[3,3,'3点','1〜2人'],[5,6,'5・6点','2〜3人'],[7,8,'7・8点','3〜4人'],[9,9,'9点','3〜4人'],[10,10,'10点','4〜5人'],[14,14,'14点','5人以上']];
-let mx = `<div class="hd">コンロ<small>＼点数</small></div>` + COLS.map(c => `<div class="hd">${c[2]}<small>${c[3]}</small></div>`).join('');
-for (const h of ['ih','gas']){
-  mx += `<div class="rh ${h}">${h === 'ih' ? 'IH対応' : 'ガス火<br>専用'}</div>`;
-  for (const c of COLS){
-    const list = DATA.sets.filter(d => d.heat === h && d.n >= c[0] && d.n <= c[1]);
-    mx += `<div class="cell${list.length ? '' : ' empty'}" data-heat="${h}" data-min="${c[0]}" data-max="${c[1]}">` +
-      list.map(d => `<a href="${d.url}" target="_blank" rel="noopener"><img src="${d.img}" alt="" loading="lazy"><span><span class="cn">${esc(d.color.replace('ステンレス ', ''))}</span><span class="num">${d.price}円</span></span></a>`).join('') + `</div>`;
-  }
-}
-document.getElementById('matrix').innerHTML = mx;
 
-// 案内図
+// 絞り込み（同じボタンをもう一度押すと解除）
 const state = {heat:null, size:null};
-const answer = document.getElementById('answer');
+const LABEL = {ih:'IH', gas:'ガス', s:'1〜2人', m:'3〜4人', l:'5人以上'};
 document.querySelectorAll('.q button').forEach(b => b.addEventListener('click', () => {
   const key = b.dataset.heat ? 'heat' : 'size';
-  state[key] = b.dataset[key];
-  b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+  state[key] = state[key] === b.dataset[key] ? null : b.dataset[key];
   update();
 }));
+document.getElementById('reset').addEventListener('click', () => { state.heat = null; state.size = null; update(); });
 function update(){
-  document.querySelectorAll('.item.hl,.cell.on').forEach(e => e.classList.remove('hl','on'));
-  if (!state.heat || !state.size){
-    answer.innerHTML = `<p class="none">${state.heat ? '家族の人数を選んでください' : 'コンロの種類を選んでください'}</p>`; return;
-  }
-  const list = DATA.sets.filter(d => d.heat === state.heat && fits(d.n, state.size)).sort((a,b) => b.rev - a.rev);
-  list.forEach(d => document.querySelector(`.item[data-id="${d.id}"]`)?.classList.add('hl'));
-  document.querySelectorAll(`.cell[data-heat="${state.heat}"]`).forEach(c => {
-    if (list.some(d => d.n >= +c.dataset.min && d.n <= +c.dataset.max)) c.classList.add('on');
+  document.querySelectorAll('.q button').forEach(x => {
+    const key = x.dataset.heat ? 'heat' : 'size';
+    x.setAttribute('aria-pressed', state[key] === x.dataset[key] ? 'true' : 'false');
   });
-  answer.innerHTML = `<p class="lead">あなたの台所に合う${heatName(state.heat)}のセット</p><div class="res">` +
-    list.map(d => `<a href="${d.url}" target="_blank" rel="noopener"><img src="${d.img}" alt=""><span><b>${esc(d.color)} セット${d.n}</b><span class="num">${d.price}円</span></span></a>`).join('') + `</div>`;
+  let shown = 0;
+  document.querySelectorAll('#f1 .item').forEach(el => {
+    const ok = (!state.heat || el.dataset.heat === state.heat) && (!state.size || fits(+el.dataset.n, state.size));
+    el.hidden = !ok; if (ok) shown++;
+  });
+  document.querySelectorAll('.shelf').forEach(sh => { sh.hidden = !sh.querySelector('.item:not([hidden])'); });
+  document.getElementById('empty').hidden = shown > 0;
+  const on = state.heat || state.size;
+  document.getElementById('status').hidden = !on;
+  if (on) document.getElementById('status-text').textContent =
+    [state.heat && LABEL[state.heat], state.size && LABEL[state.size]].filter(Boolean).join('・') + 'で表示中';
 }
 
 // 2面
