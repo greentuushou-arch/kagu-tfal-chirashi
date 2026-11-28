@@ -8,7 +8,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Oswald:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap">
 <style>
 /* Layout: 折込チラシ。表紙→1面フライパンセット売場(案内図)→2面炊飯器・調理家電→3面買い足し→4面ケトル。面ごとに太罫で区切る */
 :root{
@@ -23,8 +23,10 @@
   --gas-soft:#e6eef9;
   --price:#ffe14a;      /* チラシの価格地 */
   --white:#ffffff;
-  --f-body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
-  --f-num:"Oswald","Zen Kaku Gothic New",sans-serif;
+  --f-body:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
+  --f-num:"Noto Sans JP","Hiragino Sans",sans-serif;
+  --red-deep:#b8001b;
+  --red-tint:#ffe3e6;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){color-scheme:light}}
 *{box-sizing:border-box}
@@ -32,7 +34,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body)
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.num{font-family:var(--f-num);font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .sp{display:none}
 @media (max-width:640px){.sp{display:inline}.pc{display:none}}
 
@@ -217,6 +219,46 @@ a{color:inherit}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 html{scroll-behavior:smooth}
 section[id]{scroll-margin-top:64px}
+
+/* 赤基調（色だけを上書き。サイズは上の指定のまま） */
+.mast{background:var(--red);color:var(--white);border-bottom:0}
+.mast .issue{color:var(--red-tint)}
+.cover{background:var(--red);color:var(--white);border-bottom:0}
+.cover .kicker{background:var(--white);color:var(--red)}
+.cover h1 .r{color:var(--price)}
+.cover .three{border-color:var(--white)}
+.cover .three div+div{border-left-color:rgba(255,255,255,.55)}
+.cover .three small{color:var(--red-tint)}
+.hero{border:0}
+.hero .tag{background:var(--red);color:var(--white);border:4px solid var(--white);right:-4px;bottom:-4px}
+.marquee{background:var(--price);border-top:4px solid var(--ink);border-bottom:4px solid var(--ink);overflow:hidden;white-space:nowrap}
+.marquee .track{display:inline-flex;animation:flow 26s linear infinite}
+.marquee span{font-weight:900;font-size:22px;padding:10px 0;color:var(--ink)}
+.marquee span::after{content:"";display:inline-block;width:12px;height:12px;background:var(--red);border-radius:50%;margin:0 24px;vertical-align:middle}
+@keyframes flow{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.index{background:var(--red-deep)}
+.index li+li a{border-left-color:rgba(255,255,255,.3)}
+.index a:hover,.index a:focus-visible{background:var(--ink)}
+.face{border-bottom-color:var(--red)}
+.face-head h2{display:inline-block;background:var(--red);color:var(--white);padding:.12em .6em .16em;margin-top:0}
+.face-head p{margin-top:14px}
+.guide{border-color:var(--red)}
+.guide h3{color:var(--red)}
+.status button:hover{background:var(--red);border-color:var(--red);color:var(--white)}
+.item:hover{background:#fff4f5}
+.item .pr{background:var(--red);color:var(--white);border-top:0}
+.item .pr .tax{color:var(--red-tint)}
+.big{border-color:var(--red)}
+.big .pr{background:var(--red);color:var(--white);border-color:var(--red)}
+.big .pr .tax{color:var(--red-tint)}
+.howto{border-color:var(--red)}
+.howto div+div{border-color:var(--red)}
+@media (max-width:640px){
+  .howto div+div{border-left:0;border-top:2px solid var(--red)}
+  .marquee span{font-size:18px;padding:8px 0}
+  .face-head h2{padding:.12em .45em .16em}
+}
+@media (prefers-reduced-motion:reduce){.marquee .track{animation:none}}
 </style>
 </head>
 <body>
@@ -239,6 +281,7 @@ section[id]{scroll-margin-top:64px}
   </div>
   <a class="hero" id="hero" href="#"></a>
 </div></section>
+<div class="marquee" aria-hidden="true"><div class="track"><span>焼く</span><span>煮る</span><span>重ねてしまう</span><span>オーブンへ</span><span>そのまま食卓へ</span><span>取っ手が取れる</span><span>焼く</span><span>煮る</span><span>重ねてしまう</span><span>オーブンへ</span><span>そのまま食卓へ</span><span>取っ手が取れる</span><span>焼く</span><span>煮る</span><span>重ねてしまう</span><span>オーブンへ</span><span>そのまま食卓へ</span><span>取っ手が取れる</span><span>焼く</span><span>煮る</span><span>重ねてしまう</span><span>オーブンへ</span><span>そのまま食卓へ</span><span>取っ手が取れる</span></div></div>
 
 <nav class="index" aria-label="売場の案内"><ul>
   <li><a href="#f1">フライパン<br class="sp">セット</a></li>
@@ -250,7 +293,7 @@ section[id]{scroll-margin-top:64px}
 <main>
 <section class="face" id="f1"><div class="wrap">
   <div class="face-head">
-    <h2>フライパンセット売場</h2>
+    <h2>フライパン<br class="sp">セット売場</h2>
     <p>まずはコンロの種類、次に家族の人数<br class="pc">この2つでちょうどいいセットが決まります</p>
   </div>
 
@@ -295,7 +338,7 @@ section[id]{scroll-margin-top:64px}
 
 <section class="face" id="f2"><div class="wrap">
   <div class="face-head">
-    <h2>炊飯器・調理家電売場</h2>
+    <h2>炊飯器・<br class="sp">調理家電売場</h2>
     <p>炊飯器のザ・ライスと<br class="pc">材料を入れて待つだけの電気圧力鍋</p>
   </div>
   <div id="appl-big"></div>
